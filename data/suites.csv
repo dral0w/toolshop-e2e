@@ -1,41 +1,41 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"","1628","Удалённый товар исчезает из корзины","","2026-12-30","passed","2026-12-30","","/carts — жизненный цикл корзины","shop.tests.api.CartApiTest","removedProductDisappearsFromCart"
-"","650","Фильтр по бренду отдаёт товары только этого бренда","","2026-12-30","passed","2026-12-30","","GET /products — каталог","shop.tests.api.ProductsApiTest","catalogFiltersByBrand"
+"","1870","Добавленный товар попадает в корзину с нужным количеством","","2026-12-31","passed","2026-12-31","","/carts — жизненный цикл корзины","shop.tests.api.CartApiTest","addedProductAppearsInCart"
+"","3775","Страницы каталога не повторяются и отдают корректные метаданные","","2026-12-31","passed","2026-12-31","","GET /products — каталог","shop.tests.api.ProductsApiTest","catalogIsPaginated"
+"","465","Вход с неизвестными учётными данными отклоняется с 401","","2026-12-31","passed","2026-12-31","","Доступ к защищённым ресурсам","shop.tests.api.AuthorizationTest","loginWithUnknownCredentialsIsRejected"
+"","778","Фильтр по бренду отдаёт товары только этого бренда","","2026-12-31","passed","2026-12-31","","GET /products — каталог","shop.tests.api.ProductsApiTest","catalogFiltersByBrand"
+"Корзина создаётся и наполняется через API, затем её идентификатор отдаётся браузеру.
+Интерфейс должен показать тот же товар, то же количество и верные суммы —
+без единого клика на подготовку данных.
+","2028","Корзина, собранная запросами, целиком отображается в интерфейсе","","2026-12-31","passed","2026-12-31","","Корзина одинакова со стороны API и со стороны браузера","shop.tests.e2e.CartAcrossApiAndUiTest","cartFilledViaApiIsRenderedInUi"
+"","1530","Неверные учётные данные показывают ошибку и не пускают внутрь","","2026-12-31","passed","2026-12-31","","Форма входа","shop.tests.ui.LoginUiTest","invalidCredentialsAreRejected"
+"Поиск учитывает не только название, но и описание товара, поэтому проверять
+вхождение строки в название неверно: по запросу «pliers» законно находятся
+«Bolt Cutters». Эталон — ответ API на тот же запрос.
+","1339","Выдача поиска в браузере совпадает с выдачей API","","2026-12-31","passed","2026-12-31","","Каталог в браузере","shop.tests.ui.CatalogUiTest","searchResultsMatchApi"
+"","969","Товар не в наличии нельзя положить в корзину","","2026-12-31","passed","2026-12-31","","Страница товара","shop.tests.ui.ProductUiTest","outOfStockProductCannotBeAdded"
+"","331","Защищённые ресурсы недоступны без токена GET /users/me без токена → 401","","2026-12-31","passed","2026-12-31","","Доступ к защищённым ресурсам","shop.tests.api.AuthorizationTest","protectedEndpointsRejectAnonymousRequests"
+"","1627","Количество товара в корзине меняется","","2026-12-31","passed","2026-12-31","","/carts — жизненный цикл корзины","shop.tests.api.CartApiTest","productQuantityCanBeChanged"
 "Эталоном служит ответ API на тот же запрос сортировки. Сравнение всего списка
 целиком заодно решает проблему асинхронной перерисовки: Selenide дожидается,
 пока содержимое страницы совпадёт с ожидаемым, вместо чтения устаревшей выдачи.
-","1219","При сортировке по цене каталог показывает то же, что отдаёт API","","2026-12-30","passed","2026-12-30","","Каталог в браузере","shop.tests.ui.CatalogUiTest","catalogMatchesApiOrderWhenSortedByPrice"
-"","634","Страницы каталога не повторяются и отдают корректные метаданные","","2026-12-30","passed","2026-12-30","","GET /products — каталог","shop.tests.api.ProductsApiTest","catalogIsPaginated"
-"","1705","Количество товара в корзине меняется","","2026-12-30","passed","2026-12-30","","/carts — жизненный цикл корзины","shop.tests.api.CartApiTest","productQuantityCanBeChanged"
-"","310","Несуществующий товар отдаёт 404","","2026-12-30","passed","2026-12-30","","GET /products — каталог","shop.tests.api.ProductsApiTest","unknownProductReturnsNotFound"
-"","10","Вход с корректными данными возвращает Bearer-токен","","2026-12-30","skipped","2026-12-30","","Доступ к защищённым ресурсам","shop.tests.api.AuthorizationTest","loginReturnsBearerToken"
-"","878","Товар не в наличии нельзя положить в корзину","","2026-12-30","passed","2026-12-30","","Страница товара","shop.tests.ui.ProductUiTest","outOfStockProductCannotBeAdded"
+","1291","При сортировке по цене каталог показывает то же, что отдаёт API","","2026-12-31","passed","2026-12-31","","Каталог в браузере","shop.tests.ui.CatalogUiTest","catalogMatchesApiOrderWhenSortedByPrice"
+"","1699","Удалённый товар исчезает из корзины","","2026-12-31","passed","2026-12-31","","/carts — жизненный цикл корзины","shop.tests.api.CartApiTest","removedProductDisappearsFromCart"
+"Обратное направление: товар кладётся в корзину кликами, после чего корзина
+читается запросом по идентификатору из sessionStorage. Проверяем, что
+фронтенд и бэкенд видят одно и то же.
+","13734","Товар, добавленный в браузере, виден в корзине через API","","2026-12-31","passed","2026-12-31","","Корзина одинакова со стороны API и со стороны браузера","shop.tests.e2e.CartAcrossApiAndUiTest","productAddedInUiIsVisibleThroughApi"
+"","1095","Название и цена на странице совпадают с данными API","","2026-12-31","passed","2026-12-31","","Страница товара","shop.tests.ui.ProductUiTest","productPageMatchesApiData"
+"","1063","С формы входа доступна регистрация","","2026-12-31","passed","2026-12-31","","Форма входа","shop.tests.ui.LoginUiTest","registrationIsReachableFromLogin"
+"","353","Поиск отдаёт товары, относящиеся к запросу","","2026-12-31","passed","2026-12-31","","GET /products — каталог","shop.tests.api.ProductsApiTest","searchReturnsRelevantProducts"
 "Анонимный POST /products с синтаксически корректным телом завершается
 внутренней ошибкой сервера. Ожидаемое поведение — 401 Unauthorized:
 авторизация должна проверяться до обработки тела запроса.
 Текущее поведение зафиксировано, чтобы отследить починку.
-","330","Создание товара без токена отдаёт 500 вместо 401","","2026-12-30","passed","2026-12-30","","Зафиксированные дефекты контракта","shop.tests.api.KnownDefectsTest","anonymousProductCreationFailsWithServerError"
-"","332","Вход с неизвестными учётными данными отклоняется с 401","","2026-12-30","passed","2026-12-30","","Доступ к защищённым ресурсам","shop.tests.api.AuthorizationTest","loginWithUnknownCredentialsIsRejected"
-"","325","Сортировка по возрастанию цены действительно сортирует","","2026-12-30","passed","2026-12-30","","GET /products — каталог","shop.tests.api.ProductsApiTest","catalogSortsByPriceAscending"
-"","1381","Неверные учётные данные показывают ошибку и не пускают внутрь","","2026-12-30","passed","2026-12-30","","Форма входа","shop.tests.ui.LoginUiTest","invalidCredentialsAreRejected"
-"","965","С формы входа доступна регистрация","","2026-12-30","passed","2026-12-30","","Форма входа","shop.tests.ui.LoginUiTest","registrationIsReachableFromLogin"
-"Обратное направление: товар кладётся в корзину кликами, после чего корзина
-читается запросом по идентификатору из sessionStorage. Проверяем, что
-фронтенд и бэкенд видят одно и то же.
-","11742","Товар, добавленный в браузере, виден в корзине через API","","2026-12-30","passed","2026-12-30","","Корзина одинакова со стороны API и со стороны браузера","shop.tests.e2e.CartAcrossApiAndUiTest","productAddedInUiIsVisibleThroughApi"
-"","1200","На главной отображаются карточки товаров с названием и ценой","","2026-12-30","passed","2026-12-30","","Каталог в браузере","shop.tests.ui.CatalogUiTest","catalogShowsProductCards"
-"","4258","Добавленный товар попадает в корзину с нужным количеством","","2026-12-30","passed","2026-12-30","","/carts — жизненный цикл корзины","shop.tests.api.CartApiTest","addedProductAppearsInCart"
-"","347","Поиск отдаёт товары, относящиеся к запросу","","2026-12-30","passed","2026-12-30","","GET /products — каталог","shop.tests.api.ProductsApiTest","searchReturnsRelevantProducts"
-"","906","Название и цена на странице совпадают с данными API","","2026-12-30","passed","2026-12-30","","Страница товара","shop.tests.ui.ProductUiTest","productPageMatchesApiData"
-"","309","Защищённые ресурсы недоступны без токена GET /users без токена → 401","","2026-12-30","passed","2026-12-30","","Доступ к защищённым ресурсам","shop.tests.api.AuthorizationTest","protectedEndpointsRejectAnonymousRequests"
-"","973","Новая корзина создаётся пустой","","2026-12-30","passed","2026-12-30","","/carts — жизненный цикл корзины","shop.tests.api.CartApiTest","newCartIsEmpty"
-"","305","Защищённые ресурсы недоступны без токена GET /users/me без токена → 401","","2026-12-30","passed","2026-12-30","","Доступ к защищённым ресурсам","shop.tests.api.AuthorizationTest","protectedEndpointsRejectAnonymousRequests"
-"Корзина создаётся и наполняется через API, затем её идентификатор отдаётся браузеру.
-Интерфейс должен показать тот же товар, то же количество и верные суммы —
-без единого клика на подготовку данных.
-","1872","Корзина, собранная запросами, целиком отображается в интерфейсе","","2026-12-30","passed","2026-12-30","","Корзина одинакова со стороны API и со стороны браузера","shop.tests.e2e.CartAcrossApiAndUiTest","cartFilledViaApiIsRenderedInUi"
-"","620","Ответ каталога соответствует JSON Schema","","2026-12-30","passed","2026-12-30","","GET /products — каталог","shop.tests.api.ProductsApiTest","catalogMatchesJsonSchema"
-"Поиск учитывает не только название, но и описание товара, поэтому проверять
-вхождение строки в название неверно: по запросу «pliers» законно находятся
-«Bolt Cutters». Эталон — ответ API на тот же запрос.
-","1306","Выдача поиска в браузере совпадает с выдачей API","","2026-12-30","passed","2026-12-30","","Каталог в браузере","shop.tests.ui.CatalogUiTest","searchResultsMatchApi"
+","336","Создание товара без токена отдаёт 500 вместо 401","","2026-12-31","passed","2026-12-31","","Зафиксированные дефекты контракта","shop.tests.api.KnownDefectsTest","anonymousProductCreationFailsWithServerError"
+"","35","Вход с корректными данными возвращает Bearer-токен","","2026-12-31","skipped","2026-12-31","","Доступ к защищённым ресурсам","shop.tests.api.AuthorizationTest","loginReturnsBearerToken"
+"","353","Несуществующий товар отдаёт 404","","2026-12-31","passed","2026-12-31","","GET /products — каталог","shop.tests.api.ProductsApiTest","unknownProductReturnsNotFound"
+"","1165","На главной отображаются карточки товаров с названием и ценой","","2026-12-31","passed","2026-12-31","","Каталог в браузере","shop.tests.ui.CatalogUiTest","catalogShowsProductCards"
+"","328","Защищённые ресурсы недоступны без токена GET /users без токена → 401","","2026-12-31","passed","2026-12-31","","Доступ к защищённым ресурсам","shop.tests.api.AuthorizationTest","protectedEndpointsRejectAnonymousRequests"
+"","356","Сортировка по возрастанию цены действительно сортирует","","2026-12-31","passed","2026-12-31","","GET /products — каталог","shop.tests.api.ProductsApiTest","catalogSortsByPriceAscending"
+"","618","Ответ каталога соответствует JSON Schema","","2026-12-31","passed","2026-12-31","","GET /products — каталог","shop.tests.api.ProductsApiTest","catalogMatchesJsonSchema"
+"","967","Новая корзина создаётся пустой","","2026-12-31","passed","2026-12-31","","/carts — жизненный цикл корзины","shop.tests.api.CartApiTest","newCartIsEmpty"
